@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#103d35">
+<meta name="description" content="Save the number of rupees corresponding to each day of 2027.">
+<title>Rupee365 • 2027 Savings Challenge</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="logo">₹</span><div><strong>Rupee365</strong><small>2027 savings challenge</small></div></div><button id="install" class="outline" hidden>Install app</button><button class="outline" id="settings" aria-label="Backup and settings">Settings</button></header>
+<main>
+<section class="hero" aria-label="Savings summary">
+<div class="eyebrow">YOUR TOTAL SAVINGS</div>
+<div class="hero-total" id="total">₹0</div>
+<p>of <strong>₹66,795</strong> yearly goal</p>
+<div class="progress" role="progressbar" aria-label="Savings progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="bar"></span></div>
+<div class="progress-text"><span id="percent">0% saved</span><span id="remaining">₹66,795 remaining</span></div>
+<div class="hero-footer"><span>Small steps, lasting habits.</span><span>365 days</span></div>
+</section>
+<section class="stats" aria-label="Daily tracking">
+<div class="stat"><span>Days completed</span><strong id="days">0<span>/365</span></strong></div>
+<div class="stat"><span>Current streak</span><strong id="streak">0 <span>days</span></strong></div>
+<div class="stat"><span>Today's amount</span><strong id="todayAmount">—</strong></div>
+</section>
+<section class="calendar-card">
+<div class="calendar-heading"><div><div class="eyebrow green">YOUR CALENDAR</div><h1 id="monthTitle">January 2027</h1></div><div class="nav"><button id="prev" aria-label="Previous month">‹</button><button id="next" aria-label="Next month">›</button></div></div>
+<div class="month-controls"><label class="sr" for="monthSelect">Choose month</label><select id="monthSelect"></select><button id="today" class="small-button">Today</button></div>
+<div class="month-summary"><div><span>Saved this month</span><strong id="monthSaved">₹0</strong></div><div><span>Monthly goal</span><strong id="monthGoal">₹496</strong></div></div>
+<div class="weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+<div class="calendar" id="calendar" aria-label="Savings days"></div>
+<div class="legend"><span><i class="key saved"></i> Saved</span><span><i class="key unsaved"></i> Not saved</span><span><i class="key current"></i> Today</span></div>
+<p class="hint">Tap a date after saving its amount. Tap again to undo.</p>
+</section>
+<section class="months-card"><div class="calendar-heading"><div><div class="eyebrow green">YEAR AT A GLANCE</div><h2>Monthly progress</h2></div></div><div id="monthList" class="month-list"></div></section>
+<footer>Made for your 2027 savings journey. <br>Progress is stored only on this device.</footer>
+</main>
+<dialog id="settingsDialog"><div class="dialog-head"><h2>Settings</h2><button id="closeSettings" aria-label="Close settings">×</button></div><p>Keep a backup of your savings so you can restore them if you change phones or clear browser data.</p><button id="export" class="action">Download backup</button><label class="action secondary" for="importFile">Restore backup</label><input id="importFile" type="file" accept="application/json,.json" hidden><button id="reset" class="danger">Reset all savings</button><p class="hint">Restoring a backup replaces your existing marks.</p></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
